@@ -1,0 +1,6 @@
+-i https://pypi.tuna.tsinghua.edu.cn/simple
+pyside2-designer
+pyside2-uic aaa.ui > AsForm.py
+
+python export_model.py --config-file models/JQ.yaml --output outputs --export-method tracing --format onnx --sample-image X:/Doo/seg/detectron2-main/DATA/DBXH/coco2019/train2019/1.png  MODEL.WEIGHTS models/JQ.pth MODEL.DEVICE cuda
+
