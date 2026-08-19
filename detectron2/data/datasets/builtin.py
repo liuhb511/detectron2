@@ -35,7 +35,7 @@ from .pascal_voc import register_pascal_voc
 from ...utils.visualizer import Visualizer
 
 CLASS_NAMES = ["XQY"]
-DATASET_ROOT = 'X:/Doo/seg/detectron2-main/DATA/DBXH/coco2019/'
+DATASET_ROOT = 'F:/liuhaibo/detectron2-main/DATA/DHTG/coco2019/'
 ANN_ROOT = os.path.join(DATASET_ROOT, 'annotations')
 
 TRAIN_PATH = os.path.join(DATASET_ROOT, 'train2019')

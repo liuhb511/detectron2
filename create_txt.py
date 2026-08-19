@@ -5,8 +5,8 @@ import random
 
 trainval_percent = 1  # 验证集+训练集占总比例多少
 train_percent = 0.8  # 训练数据集占验证集+训练集比例多少
-jsonfilepath = 'DATA/DBXH/labelme/total2019'
-txtsavepath = 'DATA/DBXH/'
+jsonfilepath = 'DATA/DHTG/labelme/total2019'
+txtsavepath = 'DATA/DHTG/'
 total_xml = os.listdir(jsonfilepath)
 
 num = len(total_xml)

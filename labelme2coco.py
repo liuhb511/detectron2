@@ -36,7 +36,7 @@ def main():
     sets = ['train2019', 'val2019', 'test2019']
     for item in sets:
 
-        data_path = "DATA/DBXH/"
+        data_path = "DATA/DHTG/"
         input_dir = data_path +'labelme/' + item
         output_dir = data_path +'coco2019/annotations/'
         labels = data_path + 'labels.txt'
