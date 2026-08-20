@@ -15,8 +15,10 @@ class Detector:
             self.cfg.merge_from_file(model_zoo.get_config_file("COCO-Detection/faster_rcnn_R_101_FPN_3x.yaml"))
             self.cfg.MODEL.WEIGHTS = model_zoo.get_checkpoint_url("COCO-Detection/faster_rcnn_R_101_FPN_3x.yaml")
         elif model_type =="IS":
-            self.cfg.merge_from_file("models/LG+JQ+BG.yaml")
-            self.cfg.MODEL.WEIGHTS = "models/LG+JQ+BG.pth"
+            # self.cfg.merge_from_file("models/LG+JQ+BG.yaml")
+            # self.cfg.MODEL.WEIGHTS = "models/LG+JQ+BG.pth"
+            self.cfg.merge_from_file("output/config.yaml")
+            self.cfg.MODEL.WEIGHTS = "output/model_final.pth"
         self.cfg.MODEL.ROI_HEADS.SCORE_THRESH_TEST = 0.8
         self.cfg.MODEL.ROI_HEADS.NMS_THRESH_TEST = 0.3
         self.cfg.MODEL.DEVICE = "cuda"

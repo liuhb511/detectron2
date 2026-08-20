@@ -38,6 +38,7 @@ from detectron2.evaluation import (
     verify_results,
 )
 from detectron2.modeling import GeneralizedRCNNWithTTA
+from detectron2.data.datasets import register_coco_instances
 
 from detectron2.data.datasets.builtin import *
 
@@ -72,7 +73,7 @@ def setup(args):
     Create configs and perform basic setups.
     """
     cfg = get_cfg()
-    args.config_file = "../configs/COCO-InstanceSegmentation/mask_rcnn_R_101_FPN_3x.yaml"
+    args.config_file = "configs/COCO-InstanceSegmentation/mask_rcnn_R_101_FPN_3x.yaml"
     cfg.merge_from_file(args.config_file)  # 从config file 覆盖配置
     cfg.merge_from_list(args.opts)  # 从CLI参数 覆盖配置
 
@@ -81,17 +82,17 @@ def setup(args):
     cfg.DATASETS.TEST = ("coco_my_val",)
     cfg.DATALOADER.NUM_WORKERS = 4  # 单线程
 
-    cfg.INPUT.CROP.ENABLED = True
+    cfg.INPUT.CROP.ENABLED = False
     cfg.INPUT.MAX_SIZE_TRAIN = 2048  # 训练图片输入的最大尺寸
     cfg.INPUT.MAX_SIZE_TEST = 2048  # 测试数据输入的最大尺寸
-    cfg.INPUT.MIN_SIZE_TRAIN = (512, 512)  # 训练图片输入的最小尺寸，可以设定为多尺度训练
-    cfg.INPUT.MIN_SIZE_TEST = 512
+    cfg.INPUT.MIN_SIZE_TRAIN = (800, 1024)  # 训练图片输入的最小尺寸，可以设定为多尺度训练
+    cfg.INPUT.MIN_SIZE_TEST = 1024
     # cfg.INPUT.MIN_SIZE_TRAIN_SAMPLING，其存在两种配置，分别为 choice 与 range ：
     # range 让图像的短边从 512-768随机选择
     # choice ： 把输入图像转化为指定的，有限的几种图片大小进行训练，即短边只能为 512或者768
     cfg.INPUT.MIN_SIZE_TRAIN_SAMPLING = 'range'
 
-    cfg.MODEL.ROI_HEADS.NUM_CLASSES = 2
+    cfg.MODEL.ROI_HEADS.NUM_CLASSES = 1
     cfg.MODEL.RETINANET.NUM_CLASSES = 2  # 类别数+1（因为有background）
     # cfg.MODEL.WEIGHTS="/home/yourstorePath/.pth"
     # cfg.MODEL.WEIGHTS = "/home/yourstorePath/model_final_5bd44e.pkl"    # 预训练模型权重 第一次训练直接用.yaml文件中的模型预训练模型就行
@@ -99,7 +100,7 @@ def setup(args):
 
     # 根据训练数据总数目以及batch_size，计算出每个epoch需要的迭代次数
     # 9000为你的训练数据的总数目，可自定义
-    ITERS_IN_ONE_EPOCH = int(100 / cfg.SOLVER.IMS_PER_BATCH)
+    ITERS_IN_ONE_EPOCH = int(268 / cfg.SOLVER.IMS_PER_BATCH)
 
     # 指定最大迭代次数
     cfg.SOLVER.MAX_ITER = (ITERS_IN_ONE_EPOCH * 200) - 1  # 50 epochs，
@@ -140,7 +141,20 @@ def main(args):
     print(cfg)
 
     # 注册数据集
-    register_dataset()
+    # register_dataset()
+    register_coco_instances(
+        "coco_my_train",
+        {},
+        r"F:\liuhaibo\detectron2-main\DATA\DHTG\coco2019\annotations\train2019.json",
+        r"F:\liuhaibo\detectron2-main\DATA\DHTG\coco2019\train2019",
+    )
+
+    register_coco_instances(
+        "coco_my_val",
+        {},
+        r"F:\liuhaibo\detectron2-main\DATA\DHTG\coco2019\annotations\val2019.json",
+        r"F:\liuhaibo\detectron2-main\DATA\DHTG\coco2019\val2019",
+    )
 
     if args.eval_only:
         model = Trainer.build_model(cfg)

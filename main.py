@@ -2,7 +2,7 @@ from Detector import *
 
 detector = Detector(model_type="IS")
 
-detector.onImage(r'test_data/resize/1128StitchingImage1.jpg')
+detector.onImage(r'F:/liuhaibo/detectron2-main/DATA/DHTG/coco2019/val2019/0508btl_5.png')
 
 config_file = "models/LG+JQ+BG.yaml"  # 替换为你的配置文件路径
 model_weights = "models/LG+JQ+BG.pth"  # 替换为你的模型权重路径
