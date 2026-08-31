@@ -18,7 +18,7 @@ class Detector:
             # self.cfg.merge_from_file("models/LG+JQ+BG.yaml")
             # self.cfg.MODEL.WEIGHTS = "models/LG+JQ+BG.pth"
             self.cfg.merge_from_file("output/config.yaml")
-            self.cfg.MODEL.WEIGHTS = "output/model_final.pth"
+            self.cfg.MODEL.WEIGHTS = "output/DHTG_v2/model_final.pth"
         self.cfg.MODEL.ROI_HEADS.SCORE_THRESH_TEST = 0.8
         self.cfg.MODEL.ROI_HEADS.NMS_THRESH_TEST = 0.3
         self.cfg.MODEL.DEVICE = "cuda"

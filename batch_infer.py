@@ -7,7 +7,7 @@ from detectron2.utils.visualizer import Visualizer, ColorMode
 
 
 INPUT_DIR = r"F:/liuhaibo/datasets/test/DBXH/0820DBXH"
-OUTPUT_DIR = r"F:/liuhaibo/datasets/DHTG/0820DBXH"
+OUTPUT_DIR = r"F:/liuhaibo/datasets/DHTG/0820DBXH_2"
 
 
 def main():

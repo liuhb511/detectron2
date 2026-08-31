@@ -83,10 +83,10 @@ def setup(args):
     cfg.DATALOADER.NUM_WORKERS = 4  # 单线程
 
     cfg.INPUT.CROP.ENABLED = False
-    cfg.INPUT.MAX_SIZE_TRAIN = 2048  # 训练图片输入的最大尺寸
-    cfg.INPUT.MAX_SIZE_TEST = 2048  # 测试数据输入的最大尺寸
-    cfg.INPUT.MIN_SIZE_TRAIN = (800, 1024)  # 训练图片输入的最小尺寸，可以设定为多尺度训练
-    cfg.INPUT.MIN_SIZE_TEST = 1024
+    cfg.INPUT.MAX_SIZE_TRAIN = 1280  # 训练图片输入的最大尺寸
+    cfg.INPUT.MAX_SIZE_TEST = 1280  # 测试数据输入的最大尺寸
+    cfg.INPUT.MIN_SIZE_TRAIN = (600, 800)  # 训练图片输入的最小尺寸，可以设定为多尺度训练
+    cfg.INPUT.MIN_SIZE_TEST = 800
     # cfg.INPUT.MIN_SIZE_TRAIN_SAMPLING，其存在两种配置，分别为 choice 与 range ：
     # range 让图像的短边从 512-768随机选择
     # choice ： 把输入图像转化为指定的，有限的几种图片大小进行训练，即短边只能为 512或者768
@@ -127,6 +127,8 @@ def setup(args):
     # 迭代到指定次数，进行一次评估
     cfg.TEST.EVAL_PERIOD = ITERS_IN_ONE_EPOCH
     # cfg.TEST.EVAL_PERIOD = 100
+
+    cfg.OUTPUT_DIR = "./output/DHTG_v2"
 
     # cfg.merge_from_file(args.config_file)
     # cfg.merge_from_list(args.opts)
